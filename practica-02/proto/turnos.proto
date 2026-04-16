@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package turnos;
+
+service TurnoService {
+  // Ejercicio 1, 2 y 3: Generar tickets (Client Streaming)
+  rpc GenerarTurnos(stream TicketRequest) returns (ResumenTurnos);
+  
+  // Ejercicio 1, 2 y 3: Atender turnos (Bidirectional Streaming)
+  rpc AtenderTurnos(stream SolicitudAtencion) returns (stream Ticket);
+  
+  // Pantalla pública (Server Streaming)
+  rpc VerPantalla(Vacio) returns (stream EstadoCola);
+}
+
+message TicketRequest {
+  string nombre = 1;
+  string categoria = 2; // Especialidad (Medicina, etc.) o Idioma (ES, EN, FR)
+  string prioridad = 3; // "ALTA", "MEDIA", "BAJA"
+}
+
+message ResumenTurnos {
+  int32 total_generados = 1;
+}
+
+message SolicitudAtencion {
+  string escritorio_id = 1;
+  string categoria_atendida = 2; // Filtro por idioma o especialidad
+}
+
+message Ticket {
+  int32 id = 1;
+  string nombre = 2;
+  string categoria = 3;
+  string prioridad = 4;
+}
+
+message EstadoCola {
+  repeated Ticket ultimos_llamados = 1;
+  map<string, int32> pendientes_por_prioridad = 2;
+}
+
+message Vacio {}

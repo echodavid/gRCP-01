@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package saludo;
+
+// Mensaje enviado por el cliente
+message SaludoRequest {
+  string nombre = 1;
+  string idioma = 2; // Ejericicio 1: "es", "en", "fr"
+}
+
+// Mensaje de respuesta del servidor
+message SaludoReply {
+  string mensaje = 1;
+}
+
+// Mensajes para el Ejercicio 3
+message Empty {}
+
+message HoraServidorReply {
+  string fecha_hora = 1;
+}
+
+// Mensajes para el Ejercicio 4
+message ListaNombresRequest {
+  repeated string nombres = 1;
+}
+
+message SaludarListaReply {
+  string mensaje = 1;
+}
+
+// Servicio gRPC
+service Saludador {
+  // Ejercicio 1 y 2
+  rpc SayHello (SaludoRequest) returns (SaludoReply);
+  
+  // Ejercicio 3
+  rpc ObtenerHoraServidor (Empty) returns (HoraServidorReply);
+  
+  // Ejercicio 4
+  rpc SaludarLista (ListaNombresRequest) returns (SaludarListaReply);
+}
